@@ -10,6 +10,7 @@ namespace LLib
         private readonly HashSet<T> _activeRegistry = new();
     
         public int CountInactive => _pool.CountInactive;
+        public HashSet<T> Actives => _activeRegistry;
     
     
         public TrackedPool(
@@ -81,11 +82,13 @@ namespace LLib
             _activeRegistry.Clear();
         }
 
-    
         public void Clear()
         {
-            ReleaseAll();
-            _pool.Clear();
+            if (_pool != null)
+            {
+                ReleaseAll();
+                _pool.Clear();
+            }
         }
     }
 }
