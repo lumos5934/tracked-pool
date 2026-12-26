@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace LLib
+namespace LLib.Pool
 {
     public class TrackedPool<T> : IObjectPool<T> where T : class
     {
